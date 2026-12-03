@@ -1,6 +1,9 @@
 <?php
 
 $name = "Emanuell";
+// Get Request
+
+$value = $_GET["index"];
 
 ?>
 
@@ -14,7 +17,7 @@ $name = "Emanuell";
 </head>
 <body>
     <p>
-        <?php echo "Hej $name"; ?>
+        <?php echo "Hej $name, du har valt $value"; ?>
     </p> 
 
 </body>
