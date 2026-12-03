@@ -1,10 +1,3 @@
-<?php
-
-$name = "Emanuell";
-
-?>
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
