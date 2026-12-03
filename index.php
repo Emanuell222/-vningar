@@ -1,3 +1,10 @@
+<?php
+
+$name = "Emanuell";
+
+?>
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,7 +14,7 @@
 </head>
 <body>
     <p>
-        Hej
+        <?php echo "Hej $name"; ?>
     </p> 
 
 </body>
