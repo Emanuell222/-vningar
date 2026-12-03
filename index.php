@@ -1,8 +1,7 @@
-<?php 
+<?php
 
-phpinfo();
-
-echo
+$value =1;
+echo $value;
 
 ?>
 
