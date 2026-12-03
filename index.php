@@ -14,8 +14,8 @@ $name = "Emanuell";
 </head>
 <body>
     <p>
-        <?php echo "Hej $name"; ?>
-</p> 
+        Hej
+    </p> 
 
 </body>
 </html>
