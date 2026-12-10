@@ -1,20 +1,18 @@
-<?php
-session_start();
+if(isset($ _SESSION["logged_in"])) {
 
-$inmatat_lösenord = $_GET["password"];
-$rätt_lösenord = "ABC123_";
+// Om vi är inloggade:
 
-if(isset($_SESSION["logged_in"])) {
-    echo "Du är inloggad.";
+Snamn = $ _SESSION ["name"];
+
+echo "Välkommen namn";
+12 } else {
+// Om vi inte är inloggade:
+namn = $_GET ["name"];
+inmatat_lösenord = $_GET[ "password" ];
+if(isset($_GET ["password" ]))
+if($inmatat_lösenord == $rätt_lösenord) f
+$ _SESSION["logged_in"] = true;
+_SESSION ["name"] = $namn;
 } else {
-    if(isset($_GET["password"])) {
-        if($inmatat_lösenord == $rätt_lösenord) {
-            $_SESSION["logged_in"] = true;
-        } else {
-            echo "Fel lösenord.";
-        }
-    } else {
-        echo "Vänligen skriv ditt lösenord.";
-    }
-}
-?>
+echo "Fel lösenord.";
+ }
