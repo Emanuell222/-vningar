@@ -1,6 +1,6 @@
 <?php
 
-$irmatar_lösenord = $_GET["password"];
+$inmatat_lösenord = $_GET["password"];
  $rätt_lösenord = "ABC123_";
 
  if($inmatat_lösenord == $rätt_lösenord) {
