@@ -2,10 +2,11 @@
 
 $conn = new mysqli("localhost", "användarnamn", "lösenord", "databasnamn");
 
-$sql = "INSERT INTO users (username, password)"
+$sql = "INSERT INTO users (name, password)"
 VALUES ('test_1', '12345')";
 
 $com->query($sql);
+
 ?>
 <!DOCTYPE html>
 <html lang="sv">
