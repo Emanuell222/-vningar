@@ -1,17 +1,21 @@
 <?php
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-
+if($_SERVER["REQUEST_METHOD"] === "POST") {
     $username = $_POST["username"];
-    $password = password_hash($_POST["password"], PASSWORD_DEFAULT);
+    $password = $_POST["password"];
 
-    $sql = "INSERT INTO tabellnamn (name, password) VALUES (?, ?)";
+    $sql = "SELECT * FROM users
+            WHERE username='$username'
+            AND password='$password'";
 
-    $stmt = $conn->prepare($sql);
-    $stmt->bind_param("ss", $username, $password);
-    $stmt->execute();
+    $result = $conn->query($sql);
 
+    if($result->num_rows === 1) {
+        $_SESSION["logged_in"] = true;
+        echo "Du har loggat in.";
+    }
 }
+
 ?>
 
 <!DOCTYPE html>
