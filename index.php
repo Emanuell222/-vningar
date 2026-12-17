@@ -2,10 +2,7 @@
 
 $conn = new mysqli("localhost", "emanuell", "ABC123_", "store");
 
-$sql = "INSERT INTO tabellnamn (name, password)"
-VALUES ('test_1', '12345')";
 
-$conn->query($sql);
 
 ?>
 <!DOCTYPE html>
