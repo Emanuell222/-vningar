@@ -1,6 +1,6 @@
 <?php
 
-$conn = new mysqli("localhost", "användarnamn", "lösenord", "databasnamn");
+$conn = new mysqli("localhost", "emanuell", "ABC123_", "store");
 
 $sql = "INSERT INTO users (name, password)"
 VALUES ('test_1', '12345')";
