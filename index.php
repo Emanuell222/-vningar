@@ -1,28 +1,14 @@
 <?php
-$rätt_lösenord = "ABC123_";
-
 session_start();
+$correctPassword = "ABC123_";
 
-$namn = "";
+if($_SERVER["REQUEST_METHOD"] == "POST") {
+    $username = $_POST["username"];
+    $password = $_POST["password"];
 
-if(isset($_SESSION["logged_in"])) {
-    // Om vi är inloggade:
-    $namn = $_SESSION["name"];
-    echo "Välkommen $namn";
-} else {
-    // Om vi inte är inloggade:
-    $namn = $_GET["name"];
-    $inmatat_lösenord = $_GET["password"];
-
-    if(isset($_GET["password"])) {
-        if($inmatat_lösenord == $rätt_lösenord) {
-            $_SESSION["logged_in"] = true;
-            $_SESSION["name"] = $namn;
-        } else {
-            echo "Fel lösenord.";
-        }
-    } else {
-        echo "Vänligen skriv ditt lösenord.";
+    if($password == $correctPassword) {
+        // Logga in.
+        $_SESSION["logged_in"] = true;
+        $_SESSION["username"] = $username;
     }
 }
-?>
