@@ -1,16 +1,17 @@
 <?php
 
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-error_reporting(E_ALL);
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-$conn = new mysqli("localhost", "emanuell", "ABC123_", "store");
+    $username = $_POST["username"];
+    $password = password_hash($_POST["password"], PASSWORD_DEFAULT);
 
-$sql = "INSERT INTO tabellnamn (name, password)
-VALUES ('test_1', '12345')";
+    $sql = "INSERT INTO tabellnamn (name, password) VALUES (?, ?)";
 
-$conn->query($sql);
+    $stmt = $conn->prepare($sql);
+    $stmt->bind_param("ss", $username, $password);
+    $stmt->execute();
 
+}
 ?>
 
 <!DOCTYPE html>
